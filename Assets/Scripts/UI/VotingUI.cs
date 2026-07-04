@@ -1,4 +1,4 @@
-namespace GuillotineSim.UI
+namespace GuillotineSim.Scripts.UI
 {
     /// <summary>
     /// Future presentation surface for player voting interactions.

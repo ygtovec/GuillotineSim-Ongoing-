@@ -1,4 +1,4 @@
-namespace GuillotineSim.Utilities
+namespace GuillotineSim.Scripts.Utilities
 {
     /// <summary>
     /// Future utility for loading gameplay content from JSON files.

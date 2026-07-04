@@ -1,4 +1,4 @@
-namespace GuillotineSim.UI
+namespace GuillotineSim.Scripts.UI
 {
     /// <summary>
     /// Future coordinator for displaying trial state to players.
