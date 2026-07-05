@@ -8,7 +8,7 @@ namespace GuillotineSim.Scripts.DataModels
         // TODO: Represent a character identified by a stable ID.
         // TODO: Hold data loaded from JSON files under Data/Characters.
         // TODO: Keep this model free of gameplay flow and scene-spawning logic.
-        public int CharacterId { get; set; }
+        public string CharacterId { get; set; }
         public string CharacterName { get; set; }
     }
 }

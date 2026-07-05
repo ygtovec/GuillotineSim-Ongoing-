@@ -31,6 +31,16 @@ namespace GuillotineSim.Scripts.Systems
             characterSpawner ??= GetComponent<CharacterSpawner>();
         }
 
+        private void OnEnable()
+        {
+            characterSpawner.OnCharacterSpawned += UpdateTrialState;
+        }
+
+        private void OnDisable()
+        {
+            characterSpawner.OnCharacterSpawned -= UpdateTrialState;
+        }
+
         private void Start()
         {
             UpdateTrialState(TrialState.PreparingTrial);
@@ -79,14 +89,13 @@ namespace GuillotineSim.Scripts.Systems
             }
         }
 
-        private void PreparationState() //Transition to the preparation state, where the trial is set up and ready to begin
+        private void PreparationState() //Transition to the preparation state, where the trial is being set up
         {
-            characterSpawner.SpawnCharacter(context);
         }
 
         private void SpawningDefendantState()
         {
-            
+            characterSpawner.SpawnCharacter(context);
         }
         
         private void DefendantEntranceState()

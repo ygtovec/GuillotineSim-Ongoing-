@@ -8,7 +8,7 @@ namespace GuillotineSim.Scripts.DataModels
         // TODO: Represent an outcome identified by a stable ID.
         // TODO: Hold data loaded from JSON files under Data/Outcomes.
         // TODO: Keep this model separate from player input and UI presentation.
-        public int OutcomeId { get; set; }
+        public string OutcomeId { get; set; }
         public string OutcomeDescription { get; set; }
     }
 }
