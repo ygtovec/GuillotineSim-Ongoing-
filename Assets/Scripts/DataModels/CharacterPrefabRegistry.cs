@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace GuillotineSim.Scripts.Systems
+namespace GuillotineSim.Scripts.DataModels
 { 
     //A serializable class that will provide data to the CharacterSpawner for mapping character IDs to their corresponding prefabs.
     //This allows for easy configuration in the Unity Inspector.

@@ -1,6 +1,8 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using GuillotineSim.Scripts.DataModels;
+using GuillotineSim.Scripts.Utilities;
 
 namespace GuillotineSim.Scripts.Systems
 {
@@ -15,47 +17,38 @@ namespace GuillotineSim.Scripts.Systems
 
         [SerializeField] private TrialComposer composer;
 
-        private TrialState _currentState;
+        private TrialState _currentState =  TrialState.None;
         //public TrialState CurrentState => _currentState;
         
-        [SerializeField] private TrialContext context;
-        
         [SerializeField] private CharacterSpawner characterSpawner;
+        
+        [SerializeField] private float delayAfterTrialUpdate = 1f;
         
         public event Action<TrialState> OnStateChanged;
         
         private void Awake()
         {
             composer ??= GetComponent<TrialComposer>();
-            context ??= GetComponent<TrialContext>();
             characterSpawner ??= GetComponent<CharacterSpawner>();
-        }
-
-        private void OnEnable()
-        {
-            characterSpawner.OnCharacterSpawned += UpdateTrialState;
-        }
-
-        private void OnDisable()
-        {
-            characterSpawner.OnCharacterSpawned -= UpdateTrialState;
         }
 
         private void Start()
         {
-            UpdateTrialState(TrialState.PreparingTrial);
+            UpdateTrialState();
         }
 
-        public void UpdateTrialState(TrialState newState) //Update the trial state
+        private void UpdateTrialState()
         {
-            if (_currentState == newState) return;
-            _currentState = newState;
-            OnStateChanged?.Invoke(_currentState);
+            StartCoroutine(UpdateTrialStateAfterDelay());
+        }
+
+        private IEnumerator UpdateTrialStateAfterDelay() //Update the trial state
+        {
+            yield return new WaitForSeconds(delayAfterTrialUpdate); //Delay at the end of every state, could be changed to delay at the start of every state if needed
+            _currentState++;
             
             switch (_currentState)
             {
-                case TrialState.None:
-                    break;
                 case TrialState.PreparingTrial:
                     PreparationState();
                     break;
@@ -86,16 +79,23 @@ namespace GuillotineSim.Scripts.Systems
                 case TrialState.Cooldown:
                     CooldownState();
                     break;
+                default:
+                    Debug.LogWarning($"TrialEventManager: Unhandled trial state {_currentState}");
+                    break;
             }
+            Debug.Log("TrialEventManager: current state: " + _currentState);
+            OnStateChanged?.Invoke(_currentState);
         }
 
         private void PreparationState() //Transition to the preparation state, where the trial is being set up
         {
+            UpdateTrialState();
         }
 
         private void SpawningDefendantState()
         {
-            characterSpawner.SpawnCharacter(context);
+            //characterSpawner.SpawnCharacter();
+            UpdateTrialState();
         }
         
         private void DefendantEntranceState()

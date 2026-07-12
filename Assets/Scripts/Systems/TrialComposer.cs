@@ -1,3 +1,5 @@
+using GuillotineSim.Scripts.DataModels;
+using GuillotineSim.Scripts.Utilities;
 using UnityEngine;
 
 namespace GuillotineSim.Scripts.Systems
@@ -10,11 +12,13 @@ namespace GuillotineSim.Scripts.Systems
         // TODO: Assemble trial definitions from JSON-backed character, accusation, and outcome IDs.
         // TODO: Provide prepared trial content to TrialEventManager without deciding final outcomes.
         // TODO: Keep composition deterministic enough for a future authoritative host model.
+        
+        [SerializeField] private JsonLoader jsonLoader;
 
-        public void ComposeTrial()
+        public void ComposeTrialContext()
         {
-            Debug.Log("Composing trial...");
-            // Placeholder for trial composition logic.
+            var context = new TrialContext();
+            //Waiting for the JsonLoader to load the character prefabs and populate the PrefabRegistry dictionary, further development needed
         }
     }
 }

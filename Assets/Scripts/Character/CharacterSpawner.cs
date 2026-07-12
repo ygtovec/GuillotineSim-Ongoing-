@@ -1,4 +1,4 @@
-namespace GuillotineSim.Character
+namespace GuillotineSim.Scripts.Character
 {
     /// <summary>
     /// Future entry point for creating character figures in the scene.

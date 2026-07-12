@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace GuillotineSim.Scripts.DataModels
 {
     /// <summary>
@@ -9,6 +11,6 @@ namespace GuillotineSim.Scripts.DataModels
         // TODO: Hold data loaded from JSON files under Data/Characters.
         // TODO: Keep this model free of gameplay flow and scene-spawning logic.
         public string CharacterId { get; set; }
-        public string CharacterName { get; set; }
+        public string CharacterDescription { get; set; }
     }
 }
