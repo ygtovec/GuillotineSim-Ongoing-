@@ -1,3 +1,4 @@
+using System.Linq;
 using GuillotineSim.Scripts.DataModels;
 using GuillotineSim.Scripts.Utilities;
 using UnityEngine;
@@ -14,11 +15,22 @@ namespace GuillotineSim.Scripts.Systems
         // TODO: Keep composition deterministic enough for a future authoritative host model.
         
         [SerializeField] private JsonLoader jsonLoader;
+        
+        //private GameObject _defendantPrefab;
 
-        public void ComposeTrialContext()
+        public TrialContext ComposeTrialContext()
         {
             var context = new TrialContext();
+            
+            var randomIndex = Random.Range(0, jsonLoader.PrefabRegistry.Count);
+            Debug.Log("Index: " +  randomIndex);
+            context.CharacterData = new CharacterData
+            {
+                CharacterId = jsonLoader.PrefabRegistry.ElementAt(randomIndex).Key,
+                CharacterPrefab = jsonLoader.PrefabRegistry.ElementAt(randomIndex).Value
+            };
             //Waiting for the JsonLoader to load the character prefabs and populate the PrefabRegistry dictionary, further development needed
+            return context;
         }
     }
 }

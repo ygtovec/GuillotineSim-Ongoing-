@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 1782280481624790747}
   - component: {fileID: 6494073207313842575}
   - component: {fileID: 890517094932636298}
+  - component: {fileID: -8354905404506887916}
+  - component: {fileID: -7161090350496443280}
   m_Layer: 0
   m_Name: dark_tyrant
   m_TagString: Untagged
@@ -114,3 +116,43 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!143 &-8354905404506887916
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3793193333434605149}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-7161090350496443280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3793193333434605149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 568421e402fe3224bbf80ec25df27cb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuillotineSim.Scripts.Character.FigureController
+  controller: {fileID: -8354905404506887916}
+  targetPosition: {fileID: 0}
+  moveSpeed: 1

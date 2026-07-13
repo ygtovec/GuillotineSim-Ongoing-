@@ -8,6 +8,7 @@ namespace GuillotineSim.Scripts.DataModels
     [Serializable] public class CharacterPrefabRegistry //A temporary base logic and data class which will be replaced with ScriptableObject class type
     {
         public string characterID;
+        public string characterDescription;
         public GameObject characterPrefab;
     }
 }

@@ -12,5 +12,6 @@ namespace GuillotineSim.Scripts.DataModels
         // TODO: Keep this model free of gameplay flow and scene-spawning logic.
         public string CharacterId { get; set; }
         public string CharacterDescription { get; set; }
+        public GameObject CharacterPrefab { get; set; }
     }
 }

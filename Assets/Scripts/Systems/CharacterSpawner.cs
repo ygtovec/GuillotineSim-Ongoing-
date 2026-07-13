@@ -15,8 +15,6 @@ namespace GuillotineSim.Scripts.Systems
         {
             Instantiate(characterPrefab, spawnPoint.position, spawnPoint.rotation);
             OnCharacterSpawned?.Invoke();
-            
-            //Instantiate(_prefabRegistry[context.CharacterData.CharacterId], spawnPoint.position, spawnPoint.rotation);
         }
     }
 }

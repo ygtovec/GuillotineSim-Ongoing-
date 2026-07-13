@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using UnityEngine;
 using GuillotineSim.Scripts.DataModels;
-using GuillotineSim.Scripts.Utilities;
 
 namespace GuillotineSim.Scripts.Systems
 {
@@ -14,6 +13,8 @@ namespace GuillotineSim.Scripts.Systems
         // TODO: Own the authoritative trial state transitions for host/server-driven gameplay.
         // TODO: Decide trial outcomes from validated state, never from player-side classes.
         // TODO: Coordinate IDs for characters, accusations, and outcomes loaded from JSON content.
+
+        private TrialContext _context;
 
         [SerializeField] private TrialComposer composer;
 
@@ -29,7 +30,6 @@ namespace GuillotineSim.Scripts.Systems
         private void Awake()
         {
             composer ??= GetComponent<TrialComposer>();
-            characterSpawner ??= GetComponent<CharacterSpawner>();
         }
 
         private void Start()
@@ -44,7 +44,9 @@ namespace GuillotineSim.Scripts.Systems
 
         private IEnumerator UpdateTrialStateAfterDelay() //Update the trial state
         {
+            Debug.Log("Entered update trial state: " +  _currentState);
             yield return new WaitForSeconds(delayAfterTrialUpdate); //Delay at the end of every state, could be changed to delay at the start of every state if needed
+            Debug.Log("Delay finished, updating trial state: " +  _currentState);
             _currentState++;
             
             switch (_currentState)
@@ -83,24 +85,27 @@ namespace GuillotineSim.Scripts.Systems
                     Debug.LogWarning($"TrialEventManager: Unhandled trial state {_currentState}");
                     break;
             }
-            Debug.Log("TrialEventManager: current state: " + _currentState);
+            Debug.Log("TrialEventManager ended current state: " + _currentState);
             OnStateChanged?.Invoke(_currentState);
         }
 
         private void PreparationState() //Transition to the preparation state, where the trial is being set up
         {
+            _context = composer.ComposeTrialContext(); //Will set all the required info in the context, such as the character to spawn, the accusation to present, and the outcome to play
+            print("TrialEventManager: Preparing trial with character ID: " + _context.CharacterData.CharacterId);
             UpdateTrialState();
         }
 
         private void SpawningDefendantState()
         {
-            //characterSpawner.SpawnCharacter();
+            characterSpawner.SpawnCharacter(_context.CharacterData.CharacterPrefab);
             UpdateTrialState();
         }
         
         private void DefendantEntranceState()
         {
-            
+            print("TrialEventManager: Defendant entering the courtroom.");
+            //UpdateTrialState();
         }
         
         private void PresentingAccusationState()

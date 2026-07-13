@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using System.Linq;
 using GuillotineSim.Scripts.DataModels;
 
 namespace GuillotineSim.Scripts.Utilities
@@ -31,6 +30,7 @@ namespace GuillotineSim.Scripts.Utilities
                     continue;
                 }
                 _prefabRegistry.Add(registry.characterID, registry.characterPrefab);
+                Debug.Log($"Character added with ID: {registry.characterID} and Prefab: {registry.characterPrefab.name}");
             }
         }
     }

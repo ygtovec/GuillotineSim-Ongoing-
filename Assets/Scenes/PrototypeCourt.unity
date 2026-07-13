@@ -2697,8 +2697,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1021473632}
+  - component: {fileID: 1021473633}
   m_Layer: 0
-  m_Name: CharacterSpawnPoint
+  m_Name: CharacterSpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2712,13 +2713,26 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1021473631}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -39.6, y: 0, z: -10.05}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -45.6308, y: -0.17, z: -7.91}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2144266323}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1021473633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021473631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5b6c4a1e1e24182a2bfffe2577a8efd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuillotineSim.Scripts.Systems.CharacterSpawner
+  spawnPoint: {fileID: 1021473632}
 --- !u!1 &1107875871
 GameObject:
   m_ObjectHideFlags: 0
@@ -3464,6 +3478,57 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1756012642
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1756012644}
+  - component: {fileID: 1756012643}
+  m_Layer: 0
+  m_Name: JSONLoader
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1756012643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1756012642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17b11d015092a3844b4369861c75045a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuillotineSim.Scripts.Utilities.JsonLoader
+  characterPrefabRegistry:
+  - characterID: dark_tyrant
+    characterDescription: Darth Vader placeholder
+    characterPrefab: {fileID: 3793193333434605149, guid: f686dbaaa8eaa1e4cba7d600a094d3e4, type: 3}
+  - characterID: ashen_one
+    characterDescription: Dark Souls reference
+    characterPrefab: {fileID: 3793193333434605149, guid: 0e51d90c39e9fd94daa7ff4eb9120a09, type: 3}
+--- !u!4 &1756012644
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1756012642}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.31172, y: -0, z: -60.10877}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &1842168327
 Mesh:
   m_ObjectHideFlags: 0
@@ -3830,8 +3895,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2144266323}
-  - component: {fileID: 2144266322}
   - component: {fileID: 2144266324}
+  - component: {fileID: 2144266326}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -3839,19 +3904,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2144266322
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2144266321}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c5b6c4a1e1e24182a2bfffe2577a8efd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GuillotineSim.Scripts.Systems.CharacterSpawner
-  spawnPoint: {fileID: 1021473632}
 --- !u!4 &2144266323
 Transform:
   m_ObjectHideFlags: 0
@@ -3864,8 +3916,7 @@ Transform:
   m_LocalPosition: {x: -6.0308, y: 0.31246, z: 3.13154}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1021473632}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2144266324
@@ -3880,9 +3931,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20d132da8de891444a32c1f54e545d69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuillotineSim.Scripts.Systems.TrialEventManager
-  composer: {fileID: 0}
-  characterSpawner: {fileID: 0}
+  composer: {fileID: 2144266326}
+  characterSpawner: {fileID: 1021473633}
   delayAfterTrialUpdate: 1
+--- !u!114 &2144266326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2144266321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03eca1c3ad34a9d4886080cf9980ac48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuillotineSim.Scripts.Systems.TrialComposer
+  jsonLoader: {fileID: 1756012643}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3890,4 +3954,6 @@ SceneRoots:
   - {fileID: 1648386527}
   - {fileID: 2139772310}
   - {fileID: 2118657155}
+  - {fileID: 1021473632}
   - {fileID: 2144266323}
+  - {fileID: 1756012644}
