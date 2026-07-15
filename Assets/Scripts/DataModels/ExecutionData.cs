@@ -1,14 +1,17 @@
-﻿namespace GuillotineSim.Scripts.DataModels
+﻿using UnityEngine;
+
+namespace GuillotineSim.Scripts.DataModels
 {
     /// <summary>
     /// Future data model for JSON-defined execution content.
     /// </summary>
-    public class ExecutionData
+    [CreateAssetMenu(fileName = "NewExecution", menuName = "Guillotine/Execution Data")]
+    public class ExecutionData : ScriptableObject
     {
         // TODO: Represent an outcome identified by a stable ID.
         // TODO: Hold data loaded from JSON files under Data/Outcomes.
         // TODO: Keep this model separate from player input and UI presentation.
-        public string ExecutionId { get; set; }
-        public string ExecutionDescription { get; set; }
+        public string executionId;
+        public string executionDescription;
     }
 }

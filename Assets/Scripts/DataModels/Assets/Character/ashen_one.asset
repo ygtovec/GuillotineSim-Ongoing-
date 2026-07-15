@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b744eb54dd58c4a49b2cb95098bbbbcd, type: 3}
+  m_Name: ashen_one
+  m_EditorClassIdentifier: Assembly-CSharp::GuillotineSim.Scripts.DataModels.CharacterData
+  characterId: ashen_one
+  characterDescription: Dark Souls 3 Ashen One parody
+  characterPrefab: {fileID: 3793193333434605149, guid: 0e51d90c39e9fd94daa7ff4eb9120a09, type: 3}

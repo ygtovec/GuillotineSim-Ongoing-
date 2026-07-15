@@ -1,6 +1,4 @@
-using System.Linq;
 using GuillotineSim.Scripts.DataModels;
-using GuillotineSim.Scripts.Utilities;
 using UnityEngine;
 
 namespace GuillotineSim.Scripts.Systems
@@ -13,24 +11,19 @@ namespace GuillotineSim.Scripts.Systems
         // TODO: Assemble trial definitions from JSON-backed character, accusation, and outcome IDs.
         // TODO: Provide prepared trial content to TrialEventManager without deciding final outcomes.
         // TODO: Keep composition deterministic enough for a future authoritative host model.
-        
-        [SerializeField] private JsonLoader jsonLoader;
-        
-        //private GameObject _defendantPrefab;
+        [SerializeField] private TrialDataPool trialDataPool;
 
-        public TrialContext ComposeTrialContext()
+        public TrialContext ComposeTrialContext() //Will select figure, accusation and defense
         {
-            var context = new TrialContext();
-            
-            var randomIndex = Random.Range(0, jsonLoader.PrefabRegistry.Count);
-            Debug.Log("Index: " +  randomIndex);
-            context.CharacterData = new CharacterData
-            {
-                CharacterId = jsonLoader.PrefabRegistry.ElementAt(randomIndex).Key,
-                CharacterPrefab = jsonLoader.PrefabRegistry.ElementAt(randomIndex).Value
-            };
-            //Waiting for the JsonLoader to load the character prefabs and populate the PrefabRegistry dictionary, further development needed
+            var context = new TrialContext(
+                characterData: trialDataPool.characterData[ReturnRandomIndex(trialDataPool.characterData.Length)]
+            );
             return context;
+        }
+
+        private int ReturnRandomIndex(int count)
+        {
+            return Random.Range(0, count);
         }
     }
 }

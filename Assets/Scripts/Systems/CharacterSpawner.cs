@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using System;
+using GuillotineSim.Scripts.Character;
 
 namespace GuillotineSim.Scripts.Systems
 {
@@ -8,12 +9,28 @@ namespace GuillotineSim.Scripts.Systems
     public class CharacterSpawner : MonoBehaviour
     {
         [SerializeField] private Transform spawnPoint;
+        [SerializeField] private Transform destinationPoint;
         
         public event Action OnCharacterSpawned;
 
         public void SpawnCharacter(GameObject characterPrefab)
         {
-            Instantiate(characterPrefab, spawnPoint.position, spawnPoint.rotation);
+            var characterInstance = Instantiate(characterPrefab, spawnPoint.position, Quaternion.identity);
+            if(characterInstance == null)
+            {
+                Debug.LogError("Character Prefab Not Found");
+                return;
+            }
+            
+            if (characterInstance.TryGetComponent(out FigureController figureController))
+            {
+                figureController.SetDestinationPoint(destinationPoint);
+            }
+            else
+            {
+                Debug.LogError("Character Prefab Not Found");
+            }
+            
             OnCharacterSpawned?.Invoke();
         }
     }
