@@ -11,5 +11,10 @@ namespace GuillotineSim.Scripts.Utilities
                 newValue = Mathf.Clamp(newValue, newMin, newMax);
             return newValue;
         }
+        
+        public static bool ContainsLayer(this LayerMask mask, int layer)
+        {
+            return (mask.value & (1 << layer)) != 0;
+        }
     }
 }

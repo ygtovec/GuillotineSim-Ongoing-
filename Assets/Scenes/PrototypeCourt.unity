@@ -2733,7 +2733,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuillotineSim.Scripts.Systems.CharacterSpawner
   spawnPoint: {fileID: 1021473632}
-  destinationPoint: {fileID: 1637490210}
+  accusationPoint: {fileID: 1637490210}
+  executionPoint: {fileID: 1637490210}
 --- !u!1 &1107875871
 GameObject:
   m_ObjectHideFlags: 0
@@ -3102,7 +3103,7 @@ GameObject:
   - component: {fileID: 1637490209}
   - component: {fileID: 1637490208}
   - component: {fileID: 1637490207}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: DestinationPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3124,7 +3125,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3

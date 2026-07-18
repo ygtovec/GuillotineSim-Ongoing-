@@ -32,6 +32,16 @@ namespace GuillotineSim.Scripts.Systems
             composer ??= GetComponent<TrialComposer>();
         }
 
+        private void OnEnable()
+        {
+            characterSpawner.OnCharacterSpawned += UpdateTrialState;
+        }
+
+        private void OnDisable()
+        {
+            characterSpawner.OnCharacterSpawned -= UpdateTrialState;
+        }
+
         private void Start()
         {
             UpdateTrialState();
@@ -92,20 +102,18 @@ namespace GuillotineSim.Scripts.Systems
         private void PreparationState() //Transition to the preparation state, where the trial is being set up
         {
             _context = composer.ComposeTrialContext(); //Will set all the required info in the context, such as the character to spawn, the accusation to present, and the outcome to play
-            print("TrialEventManager: Preparing trial with character ID: " + _context.characterData.characterId);
+            Debug.Log("TrialEventManager: Preparing trial with character ID: " + _context.characterData.characterId);
             UpdateTrialState();
         }
 
         private void SpawningDefendantState()
         {
             characterSpawner.SpawnCharacter(_context.characterData.characterPrefab);
-            UpdateTrialState();
         }
         
         private void DefendantEntranceState()
         {
-            print("TrialEventManager: Defendant entering the courtroom.");
-            //UpdateTrialState();
+            
         }
         
         private void PresentingAccusationState()

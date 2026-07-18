@@ -9,7 +9,7 @@ namespace GuillotineSim.Scripts.Systems
     public class CharacterSpawner : MonoBehaviour
     {
         [SerializeField] private Transform spawnPoint;
-        [SerializeField] private Transform destinationPoint;
+        [SerializeField] private Transform accusationPoint, executionPoint;
         
         public event Action OnCharacterSpawned;
 
@@ -24,7 +24,7 @@ namespace GuillotineSim.Scripts.Systems
             
             if (characterInstance.TryGetComponent(out FigureController figureController))
             {
-                figureController.SetDestinationPoint(destinationPoint);
+                figureController.SetDestinationPoint(accusationPoint, executionPoint);
             }
             else
             {
