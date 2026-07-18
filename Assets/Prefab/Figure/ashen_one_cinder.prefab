@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: -7161090350496443280}
   m_Layer: 0
   m_Name: ashen_one_cinder
-  m_TagString: Untagged
+  m_TagString: NPCFigure
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -152,8 +152,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuillotineSim.Scripts.Character.FigureController
   controller: {fileID: -8354905404506887916}
-  accusationPointMask:
-    serializedVersion: 2
-    m_Bits: 64
   moveSpeed: 5
-  rotationSpeed: 1
+  rotationSpeed: 2
