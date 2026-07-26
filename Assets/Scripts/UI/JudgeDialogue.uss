@@ -1,0 +1,24 @@
+#JudgeDialoguePanel {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: 6%;
+    display: none;
+    padding-left: 18px;
+    padding-right: 18px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    background-color: rgba(15, 12, 10, 0.92);
+    color: rgb(245, 238, 215);
+}
+
+#JudgeNameLabel {
+    margin-bottom: 6px;
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+#DialogueLabel {
+    font-size: 24px;
+    white-space: normal;
+}

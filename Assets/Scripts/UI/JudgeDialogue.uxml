@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="JudgeDialogue.uss" />
+    <ui:VisualElement name="JudgeDialoguePanel">
+        <ui:Label name="JudgeNameLabel" text="JUDGE" />
+        <ui:Label name="DialogueLabel" />
+    </ui:VisualElement>
+</ui:UXML>
